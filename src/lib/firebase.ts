@@ -10,7 +10,7 @@ import {
   type Firestore,
   type Timestamp,
 } from "firebase/firestore";
-import { isRoomActive, reduceRoom, type Room, type RoomOp, type UnitRef } from "./room";
+import { isCollabRoomId, isRoomActive, reduceRoom, type Room, type RoomOp, type UnitRef } from "./room";
 
 const ROOT = "tft_duo";
 const STATE_DOC = "state";
@@ -97,6 +97,9 @@ function fromDoc(data: Record<string, unknown>, code: string): Room {
     },
     boards: { A: readUnits(boards.A), B: readUnits(boards.B) },
     helpOrders: { A: readUnits(helpOrders.A), B: readUnits(helpOrders.B) },
+    collabId: isCollabRoomId(typeof data.collabId === "string" ? data.collabId : null)
+      ? (data.collabId as string)
+      : null,
   };
 }
 
@@ -137,6 +140,7 @@ export async function commitRoom(code: string, op: RoomOp, now = Date.now()) {
       },
       boards: result.room.boards,
       helpOrders: result.room.helpOrders,
+      collabId: result.room.collabId,
     });
     return result;
   });

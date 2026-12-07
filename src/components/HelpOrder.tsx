@@ -18,7 +18,7 @@ export function HelpOrder({
   const [dragOver, setDragOver] = useState<number | null>(null);
 
   if (units.length === 0) {
-    return <p className="empty-copy">未有幫忙順序。喺英雄庫揀「加到幫忙順序」。</p>;
+    return <p className="empty-copy">未有幫忙順序。撳「加到幫忙順序」，或者拖一隻落呢度。</p>;
   }
 
   function indexAt(clientY: number, fallback: number): number {
@@ -63,26 +63,41 @@ export function HelpOrder({
             <span className="help-rank" aria-hidden="true">
               {index + 1}
             </span>
-            {editable ? (
-              <button
-                type="button"
-                className="drag-handle"
-                aria-label={`拖曳 ${label} 改次序`}
-                onPointerDown={(event) => startDrag(event, index)}
-              >
-                ⋮⋮
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="help-main"
-              disabled={!editable}
-              aria-label={editable ? `移除幫忙 ${label}` : label}
-              onClick={() => editable && onRemove(unit.iid)}
-            >
-              <UnitIcon champion={champion} size={48} />
+            <span className="portrait-stack">
+              <span className="portrait">
+                <UnitIcon champion={champion} size={40} />
+                {editable ? (
+                  <button
+                    type="button"
+                    className="remove-x"
+                    aria-label={`移除幫忙 ${label}`}
+                    onPointerDown={(event) => {
+                      event.stopPropagation();
+                      event.preventDefault();
+                    }}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onRemove(unit.iid);
+                    }}
+                  >
+                    ×
+                  </button>
+                ) : null}
+              </span>
+              {editable ? (
+                <button
+                  type="button"
+                  className="drag-handle"
+                  aria-label={`拖曳 ${label} 改次序`}
+                  onPointerDown={(event) => startDrag(event, index)}
+                >
+                  ⋮⋮
+                </button>
+              ) : null}
+            </span>
+            <div className="help-main">
               <span>{label}</span>
-            </button>
+            </div>
           </li>
         );
       })}

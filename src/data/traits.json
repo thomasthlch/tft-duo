@@ -1,0 +1,375 @@
+{
+  "source": "Data Dragon 16.23.1 zh_TW tft-trait.json names; champion membership from the Set 19 trait roster cross-checked on tftips.app/zh-tw/set19/traits (2026-12-07 snapshot of patch 19.1b). Unique traits are omitted from the library filters.",
+  "ddragonVersion": "16.23.1",
+  "traits": [
+    {
+      "id": "DA_Illbeats19",
+      "name": "IllBeats",
+      "kind": "band",
+      "champions": [
+        "DA_Illaoi19",
+        "DA_Braum19",
+        "DA_Draven19",
+        "DA_Yuumi19"
+      ]
+    },
+    {
+      "id": "DA_IonicSpark19",
+      "name": "Ionic Spark",
+      "kind": "band",
+      "champions": [
+        "DA_Elise19",
+        "DA_Yunara19",
+        "DA_Annie19",
+        "DA_Lux19",
+        "DA_Briar19",
+        "DA_Tibbers19",
+        "DA_Jinx19",
+        "DA_Shyvana19",
+        "DA_Aurora19",
+        "DA_Gwen19"
+      ]
+    },
+    {
+      "id": "DA_KDA19",
+      "name": "K/DA",
+      "kind": "band",
+      "champions": [
+        "DA_Neeko19",
+        "DA_Lillia19",
+        "DA_Gragas19",
+        "DA_Evelynn19",
+        "DA_Kaisa19",
+        "DA_19_Ahri",
+        "DA_Leona19",
+        "DA_AkaliKDA19"
+      ]
+    },
+    {
+      "id": "DA_RnB19",
+      "name": "R&B",
+      "kind": "band",
+      "champions": [
+        "DA_Mel19",
+        "DA_Rell19"
+      ]
+    },
+    {
+      "id": "DA_TrueDamage19",
+      "name": "True Damage",
+      "kind": "band",
+      "champions": [
+        "DA_Kennen19",
+        "DA_Qiyana19",
+        "DA_Senna19",
+        "DA_Ekko19",
+        "DA_Yasuo19",
+        "DA_Akali_TrueDamage19"
+      ]
+    },
+    {
+      "id": "DA_Virtuosos19",
+      "name": "古典樂",
+      "kind": "band",
+      "champions": [
+        "DA_Katarina19",
+        "DA_Samira19",
+        "DA_RenataGlasc19",
+        "DA_Nasus19",
+        "DA_Jhin19",
+        "DA_Thresh19",
+        "DA_Vladimir19"
+      ]
+    },
+    {
+      "id": "DA_Heavenscale19",
+      "name": "古風",
+      "kind": "band",
+      "champions": [
+        "DA_Xayah19",
+        "DA_Wukong19",
+        "DA_LeeSin19",
+        "DA_Janna19"
+      ]
+    },
+    {
+      "id": "DA_Heartsteel19",
+      "name": "心鋼之聲",
+      "kind": "band",
+      "champions": [
+        "DA_Kayn19",
+        "DA_Sett19",
+        "DA_Ezreal19",
+        "DA_KSante19",
+        "DA_Alune19",
+        "DA_Yone19",
+        "DA_Aphelios19"
+      ]
+    },
+    {
+      "id": "DA_DemonVision19",
+      "name": "搖滾樂",
+      "kind": "band",
+      "champions": [
+        "DA_Olaf19",
+        "DA_Varus19",
+        "DA_Camille19",
+        "DA_Swain19",
+        "DA_Vayne19",
+        "DA_Locke19",
+        "DA_Pyke19"
+      ]
+    },
+    {
+      "id": "DA_Pentakill19",
+      "name": "殺五社",
+      "kind": "band",
+      "champions": [
+        "DA_Gnar19",
+        "DA_Olaf19",
+        "DA_Karthus19",
+        "DA_Viego19",
+        "DA_Kayle19",
+        "DA_Yorick19",
+        "DA_Mordekaiser19"
+      ]
+    },
+    {
+      "id": "DA_OceanSong19",
+      "name": "海灘流行樂",
+      "kind": "band",
+      "champions": [
+        "DA_Taric19",
+        "DA_Zoe19",
+        "DA_Ashe19",
+        "DA_Renekton19",
+        "DA_Syndra19",
+        "DA_Zac19",
+        "DA_Graves19",
+        "DA_Taliyah19"
+      ]
+    },
+    {
+      "id": "DA_Jazz19",
+      "name": "爵士樂",
+      "kind": "band",
+      "champions": [
+        "DA_Lucian19",
+        "DA_Galio19",
+        "DA_Bard19",
+        "DA_Smeech19"
+      ]
+    },
+    {
+      "id": "DA_GlitterBomb19",
+      "name": "超流行",
+      "kind": "band",
+      "champions": [
+        "DA_Ziggs19",
+        "DA_Kobuko19",
+        "DA_Tristana19",
+        "DA_Lulu19",
+        "DA_Teemo19"
+      ]
+    },
+    {
+      "id": "DA_EDM19",
+      "name": "電子舞曲",
+      "kind": "band",
+      "champions": [
+        "DA_Jax19",
+        "DA_Vi19"
+      ]
+    },
+    {
+      "id": "DA_Prodigy19",
+      "name": "不世之才",
+      "kind": "class",
+      "champions": [
+        "DA_Neeko19",
+        "DA_Lux19",
+        "DA_Ekko19",
+        "DA_Malzahar19",
+        "DA_Alune19",
+        "DA_Janna19"
+      ]
+    },
+    {
+      "id": "DA_Frontman19",
+      "name": "主唱",
+      "kind": "class",
+      "champions": [
+        "DA_Elise19",
+        "DA_Kobuko19",
+        "DA_Sett19",
+        "DA_Illaoi19",
+        "DA_Renekton19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Shyvana19",
+        "DA_Thresh19",
+        "DA_Nunu19"
+      ]
+    },
+    {
+      "id": "DA_Bodyguard19",
+      "name": "保鑣",
+      "kind": "class",
+      "champions": [
+        "DA_Kennen19",
+        "DA_Lillia19",
+        "DA_Nasus19",
+        "DA_Jax19",
+        "DA_KSante19",
+        "DA_Tibbers19",
+        "DA_Leona19"
+      ]
+    },
+    {
+      "id": "DA_Renegade19",
+      "name": "叛徒",
+      "kind": "class",
+      "champions": [
+        "DA_Qiyana19",
+        "DA_Samira19",
+        "DA_Evelynn19",
+        "DA_Aurora19",
+        "DA_Graves19",
+        "DA_Pyke19"
+      ]
+    },
+    {
+      "id": "DA_Collab19",
+      "name": "合作",
+      "kind": "class",
+      "champions": [
+        "DA_Sona19"
+      ]
+    },
+    {
+      "id": "DA_Arcanist19",
+      "name": "奧術大師",
+      "kind": "class",
+      "champions": [
+        "DA_Ziggs19",
+        "DA_Zoe19",
+        "DA_Karthus19",
+        "DA_Annie19",
+        "DA_Swain19",
+        "DA_Mel19",
+        "DA_Vladimir19"
+      ]
+    },
+    {
+      "id": "DA_Mosher19",
+      "name": "殺戮者",
+      "kind": "class",
+      "champions": [
+        "DA_Katarina19",
+        "DA_Kayn19",
+        "DA_Camille19",
+        "DA_Briar19",
+        "DA_Viego19",
+        "DA_Yone19",
+        "DA_Yasuo19",
+        "DA_Smeech19"
+      ]
+    },
+    {
+      "id": "DA_Trickshot19",
+      "name": "炫技射手",
+      "kind": "class",
+      "champions": [
+        "DA_Gnar19",
+        "DA_Samira19",
+        "DA_Kaisa19",
+        "DA_Draven19",
+        "DA_Vayne19",
+        "DA_TwistedFate19"
+      ]
+    },
+    {
+      "id": "DA_Manager19",
+      "name": "經紀人",
+      "kind": "class",
+      "champions": [
+        "DA_Alune19",
+        "DA_Leona19",
+        "DA_DrMundo19"
+      ]
+    },
+    {
+      "id": "DA_Choreographer19",
+      "name": "編舞者",
+      "kind": "class",
+      "champions": [
+        "DA_RenataGlasc19",
+        "DA_Lulu19",
+        "DA_Syndra19",
+        "DA_Viego19",
+        "DA_Garen19",
+        "DA_19_Ahri",
+        "DA_Nidalee19",
+        "DA_Rakan19"
+      ]
+    },
+    {
+      "id": "DA_Encore19",
+      "name": "要不要來首安可曲",
+      "kind": "class",
+      "champions": [
+        "DA_Neeko19",
+        "DA_Varus19",
+        "DA_Ezreal19",
+        "DA_Lucian19",
+        "DA_Yuumi19",
+        "DA_Jhin19",
+        "DA_Taliyah19"
+      ]
+    },
+    {
+      "id": "DA_Swiftstriker19",
+      "name": "迅捷先鋒",
+      "kind": "class",
+      "champions": [
+        "DA_Yunara19",
+        "DA_Ziggs19",
+        "DA_Ashe19",
+        "DA_Jax19",
+        "DA_Bard19",
+        "DA_Kayle19",
+        "DA_Locke19",
+        "DA_Zeri19"
+      ]
+    },
+    {
+      "id": "DA_Juggernaut19",
+      "name": "重裝戰士",
+      "kind": "class",
+      "champions": [
+        "DA_Taric19",
+        "DA_Olaf19",
+        "DA_Gragas19",
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Ekko19",
+        "DA_Zac19",
+        "DA_Yorick19",
+        "DA_Vi19"
+      ]
+    },
+    {
+      "id": "DA_Hitmaker19",
+      "name": "金曲製造機",
+      "kind": "class",
+      "champions": [
+        "DA_Tristana19",
+        "DA_Lucian19",
+        "DA_Senna19",
+        "DA_Xayah19",
+        "DA_Jinx19",
+        "DA_MissFortune19"
+      ]
+    }
+  ]
+}

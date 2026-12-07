@@ -21,6 +21,8 @@ export interface Room {
   seats: Seats;
   boards: Record<SeatId, UnitRef[]>;
   helpOrders: Record<SeatId, UnitRef[]>;
+  /** 今場合作組號 1–40；未揀係 null。 */
+  collabId: string | null;
 }
 
 export interface UnitListSeed {
@@ -48,9 +50,12 @@ export type RoomOp =
     }
   | { type: "addBoard"; seat: SeatId; unit: UnitRef }
   | { type: "removeBoard"; seat: SeatId; iid: string }
+  | { type: "moveBoard"; from: SeatId; to: SeatId; iid: string }
   | { type: "addHelp"; seat: SeatId; unit: UnitRef }
   | { type: "removeHelp"; seat: SeatId; iid: string }
-  | { type: "reorderHelp"; seat: SeatId; from: number; to: number };
+  | { type: "reorderHelp"; seat: SeatId; from: number; to: number }
+  | { type: "replaceUnits"; seat: SeatId; place: "board" | "help"; units: UnitRef[] }
+  | { type: "setCollab"; collabId: string | null };
 
 export interface ReduceResult {
   room: Room;
@@ -67,7 +72,12 @@ export function emptyRoom(code: string, now: number): Room {
     seats: { A: null, B: null },
     boards: { A: [], B: [] },
     helpOrders: { A: [], B: [] },
+    collabId: null,
   };
+}
+
+export function isCollabRoomId(id: string | null | undefined): id is string {
+  return typeof id === "string" && /^([1-9]|[1-3][0-9]|40)$/.test(id);
 }
 
 export function otherSeat(seat: SeatId): SeatId {
@@ -263,6 +273,25 @@ function apply(room: Room, op: RoomOp, now: number): { room: Room; ok: boolean }
       if (list.length === room.boards[op.seat].length) return { room, ok: false };
       return { room: withUnits(room, "boards", op.seat, list, now), ok: true };
     }
+    case "moveBoard": {
+      if (op.from === op.to) return { room, ok: true };
+      const fromList = room.boards[op.from];
+      const unit = fromList.find((item) => item.iid === op.iid);
+      if (!unit) return { room, ok: false };
+      if (room.boards[op.to].length >= MAX_BOARD) return { room, ok: false };
+      return {
+        room: {
+          ...room,
+          updatedAt: now,
+          boards: {
+            ...room.boards,
+            [op.from]: fromList.filter((item) => item.iid !== op.iid),
+            [op.to]: [...room.boards[op.to], unit],
+          },
+        },
+        ok: true,
+      };
+    }
     case "addHelp": {
       if (room.helpOrders[op.seat].length >= MAX_HELP) return { room, ok: false };
       return {
@@ -279,6 +308,16 @@ function apply(room: Room, op: RoomOp, now: number): { room: Room; ok: boolean }
       const moved = moveItem(room.helpOrders[op.seat], op.from, op.to);
       if (moved === room.helpOrders[op.seat]) return { room, ok: false };
       return { room: withUnits(room, "helpOrders", op.seat, moved, now), ok: true };
+    }
+    case "replaceUnits": {
+      const max = op.place === "board" ? MAX_BOARD : MAX_HELP;
+      if (op.units.length > max) return { room, ok: false };
+      const key = op.place === "board" ? "boards" : "helpOrders";
+      return { room: withUnits(room, key, op.seat, cloneUnits(op.units), now), ok: true };
+    }
+    case "setCollab": {
+      if (op.collabId !== null && !isCollabRoomId(op.collabId)) return { room, ok: false };
+      return { room: { ...room, updatedAt: now, collabId: op.collabId }, ok: true };
     }
     default:
       return { room, ok: false };
