@@ -1,0 +1,763 @@
+{
+  "setId": "19",
+  "setName": "Prismatic Tour",
+  "ddragonVersion": "16.23.1",
+  "locale": "zh_TW",
+  "localeNote": "Data Dragon 冇提供 zh_HK（回傳 403）。名稱用 zh_TW，缺名先至用英文。",
+  "source": "https://ddragon.leagueoflegends.com/cdn/16.23.1/data/zh_TW/tft-champion.json",
+  "iconBase": "https://ddragon.leagueoflegends.com/cdn/16.23.1/img/tft-champion/",
+  "champions": [
+    {
+      "id": "DA_Elise19",
+      "nameZh": "伊莉絲",
+      "nameEn": "Elise",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Elise19.png"
+    },
+    {
+      "id": "DA_Kennen19",
+      "nameZh": "凱能",
+      "nameEn": "Kennen",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Kennen19.png"
+    },
+    {
+      "id": "DA_Katarina19",
+      "nameZh": "卡特蓮娜",
+      "nameEn": "Katarina",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Katarina19.png"
+    },
+    {
+      "id": "DA_Gnar19",
+      "nameZh": "吶兒",
+      "nameEn": "Gnar",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Gnar19.png"
+    },
+    {
+      "id": "DA_Taric19",
+      "nameZh": "塔里克",
+      "nameEn": "Taric",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Taric19.png"
+    },
+    {
+      "id": "DA_Neeko19",
+      "nameZh": "妮可",
+      "nameEn": "Neeko",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Neeko19.png"
+    },
+    {
+      "id": "DA_Yunara19",
+      "nameZh": "尤娜拉",
+      "nameEn": "Yunara",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Yunara19.png"
+    },
+    {
+      "id": "DA_Ziggs19",
+      "nameZh": "希格斯",
+      "nameEn": "Ziggs",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Ziggs19.png"
+    },
+    {
+      "id": "DA_Kayn19",
+      "nameZh": "慨影",
+      "nameEn": "Kayn",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Kayn19.png"
+    },
+    {
+      "id": "DA_Zoe19",
+      "nameZh": "柔依",
+      "nameEn": "Zoe",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Zoe19.png"
+    },
+    {
+      "id": "DA_Kobuko19",
+      "nameZh": "柯布柯",
+      "nameEn": "Kobuko",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Kobuko19.png"
+    },
+    {
+      "id": "DA_Olaf19",
+      "nameZh": "歐拉夫",
+      "nameEn": "Olaf",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Olaf19.png"
+    },
+    {
+      "id": "DA_Varus19",
+      "nameZh": "法洛士",
+      "nameEn": "Varus",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Varus19.png"
+    },
+    {
+      "id": "DA_Lillia19",
+      "nameZh": "莉莉亞",
+      "nameEn": "Lillia",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Lillia19.png"
+    },
+    {
+      "id": "DA_Sett19",
+      "nameZh": "賽特",
+      "nameEn": "Sett",
+      "cost": 1,
+      "variant": null,
+      "icon": "DA_Sett19.png"
+    },
+    {
+      "id": "DA_Ezreal19",
+      "nameZh": "伊澤瑞爾",
+      "nameEn": "Ezreal",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Ezreal19.png"
+    },
+    {
+      "id": "DA_Illaoi19",
+      "nameZh": "伊羅旖",
+      "nameEn": "Illaoi",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Illaoi19.png"
+    },
+    {
+      "id": "DA_Karthus19",
+      "nameZh": "卡爾瑟斯",
+      "nameEn": "Karthus",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Karthus19.png"
+    },
+    {
+      "id": "DA_Camille19",
+      "nameZh": "卡蜜兒",
+      "nameEn": "Camille",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Camille19.png"
+    },
+    {
+      "id": "DA_Gragas19",
+      "nameZh": "古拉格斯",
+      "nameEn": "Gragas",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Gragas19.png"
+    },
+    {
+      "id": "DA_Qiyana19",
+      "nameZh": "姬亞娜",
+      "nameEn": "Qiyana",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Qiyana19.png"
+    },
+    {
+      "id": "DA_Annie19",
+      "nameZh": "安妮",
+      "nameEn": "Annie",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Annie19.png"
+    },
+    {
+      "id": "DA_Tristana19",
+      "nameZh": "崔絲塔娜",
+      "nameEn": "Tristana",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Tristana19.png"
+    },
+    {
+      "id": "DA_Lux19",
+      "nameZh": "拉克絲",
+      "nameEn": "Lux",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Lux19.png"
+    },
+    {
+      "id": "DA_Samira19",
+      "nameZh": "煞蜜拉",
+      "nameEn": "Samira",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Samira19.png"
+    },
+    {
+      "id": "DA_Seraphine19_Indie",
+      "nameZh": "瑟菈紛",
+      "nameEn": "Seraphine",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Seraphine19_Indie.png"
+    },
+    {
+      "id": "DA_RenataGlasc19",
+      "nameZh": "睿娜妲．格萊斯克",
+      "nameEn": "Renata Glasc",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_RenataGlasc19.png"
+    },
+    {
+      "id": "DA_Nasus19",
+      "nameZh": "納瑟斯",
+      "nameEn": "Nasus",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Nasus19.png"
+    },
+    {
+      "id": "DA_Ashe19",
+      "nameZh": "艾希",
+      "nameEn": "Ashe",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Ashe19.png"
+    },
+    {
+      "id": "DA_Jax19",
+      "nameZh": "賈克斯",
+      "nameEn": "Jax",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Jax19.png"
+    },
+    {
+      "id": "DA_Lucian19",
+      "nameZh": "路西恩",
+      "nameEn": "Lucian",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Lucian19.png"
+    },
+    {
+      "id": "DA_Renekton19",
+      "nameZh": "雷尼克頓",
+      "nameEn": "Renekton",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Renekton19.png"
+    },
+    {
+      "id": "DA_Lulu19",
+      "nameZh": "露璐",
+      "nameEn": "Lulu",
+      "cost": 2,
+      "variant": null,
+      "icon": "DA_Lulu19.png"
+    },
+    {
+      "id": "DA_Evelynn19",
+      "nameZh": "伊芙琳",
+      "nameEn": "Evelynn",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Evelynn19.png"
+    },
+    {
+      "id": "DA_Kaisa19",
+      "nameZh": "凱莎",
+      "nameEn": "Kai'Sa",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Kaisa19.png"
+    },
+    {
+      "id": "DA_Galio19",
+      "nameZh": "加里歐",
+      "nameEn": "Galio",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Galio19.png"
+    },
+    {
+      "id": "DA_KSante19",
+      "nameZh": "卡桑帝",
+      "nameEn": "K'Sante",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_KSante19.png"
+    },
+    {
+      "id": "DA_Senna19",
+      "nameZh": "姍娜",
+      "nameEn": "Senna",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Senna19.png"
+    },
+    {
+      "id": "DA_Bard19",
+      "nameZh": "巴德",
+      "nameEn": "Bard",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Bard19.png"
+    },
+    {
+      "id": "DA_Briar19",
+      "nameZh": "布蕾爾",
+      "nameEn": "Briar",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Briar19.png"
+    },
+    {
+      "id": "DA_Braum19",
+      "nameZh": "布郎姆",
+      "nameEn": "Braum",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Braum19.png"
+    },
+    {
+      "id": "DA_Swain19",
+      "nameZh": "斯溫",
+      "nameEn": "Swain",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Swain19.png"
+    },
+    {
+      "id": "DA_Syndra19",
+      "nameZh": "星朵拉",
+      "nameEn": "Syndra",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Syndra19.png"
+    },
+    {
+      "id": "DA_Tibbers19",
+      "nameZh": "泰貝爾",
+      "nameEn": "Tibbers",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Tibbers19.png"
+    },
+    {
+      "id": "DA_Viego19",
+      "nameZh": "維爾戈",
+      "nameEn": "Viego",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Viego19.png"
+    },
+    {
+      "id": "DA_Ekko19",
+      "nameZh": "艾克",
+      "nameEn": "Ekko",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Ekko19.png"
+    },
+    {
+      "id": "DA_Draven19",
+      "nameZh": "達瑞文",
+      "nameEn": "Draven",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Draven19.png"
+    },
+    {
+      "id": "DA_Amumu19",
+      "nameZh": "阿姆姆",
+      "nameEn": "Amumu",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Amumu19.png"
+    },
+    {
+      "id": "DA_Malzahar19",
+      "nameZh": "馬爾札哈",
+      "nameEn": "Malzahar",
+      "cost": 3,
+      "variant": null,
+      "icon": "DA_Malzahar19.png"
+    },
+    {
+      "id": "DA_Alistar19",
+      "nameZh": "亞歷斯塔",
+      "nameEn": "Alistar",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Alistar19.png"
+    },
+    {
+      "id": "DA_Alune19",
+      "nameZh": "亞盧妮",
+      "nameEn": "Alune",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Alune19.png"
+    },
+    {
+      "id": "DA_Kayle19",
+      "nameZh": "凱爾",
+      "nameEn": "Kayle",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Kayle19.png"
+    },
+    {
+      "id": "DA_Xayah19",
+      "nameZh": "剎雅",
+      "nameEn": "Xayah",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Xayah19.png"
+    },
+    {
+      "id": "DA_Jinx19",
+      "nameZh": "吉茵珂絲",
+      "nameEn": "Jinx",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Jinx19.png"
+    },
+    {
+      "id": "DA_Shyvana19",
+      "nameZh": "希瓦娜",
+      "nameEn": "Shyvana",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Shyvana19.png"
+    },
+    {
+      "id": "DA_Wukong19",
+      "nameZh": "悟空",
+      "nameEn": "Wukong",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Wukong19.png"
+    },
+    {
+      "id": "DA_Yuumi19",
+      "nameZh": "悠咪",
+      "nameEn": "Yuumi",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Yuumi19.png"
+    },
+    {
+      "id": "DA_Zac19",
+      "nameZh": "札克",
+      "nameEn": "Zac",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Zac19.png"
+    },
+    {
+      "id": "DA_Mel19",
+      "nameZh": "梅爾",
+      "nameEn": "Mel",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Mel19.png"
+    },
+    {
+      "id": "DA_Aurora19",
+      "nameZh": "歐羅拉",
+      "nameEn": "Aurora",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Aurora19.png"
+    },
+    {
+      "id": "DA_Vayne19",
+      "nameZh": "汎",
+      "nameEn": "Vayne",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Vayne19.png"
+    },
+    {
+      "id": "DA_Locke19",
+      "nameZh": "洛克",
+      "nameEn": "Locke",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Locke19.png"
+    },
+    {
+      "id": "DA_Jhin19",
+      "nameZh": "燼",
+      "nameEn": "Jhin",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Jhin19.png"
+    },
+    {
+      "id": "DA_Yone19",
+      "nameZh": "犽凝",
+      "nameEn": "Yone",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Yone19.png"
+    },
+    {
+      "id": "DA_Yasuo19",
+      "nameZh": "犽宿",
+      "nameEn": "Yasuo",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Yasuo19.png"
+    },
+    {
+      "id": "DA_Thresh19",
+      "nameZh": "瑟雷西",
+      "nameEn": "Thresh",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Thresh19.png"
+    },
+    {
+      "id": "DA_Yorick19",
+      "nameZh": "約瑞科",
+      "nameEn": "Yorick",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Yorick19.png"
+    },
+    {
+      "id": "DA_Graves19",
+      "nameZh": "葛雷夫",
+      "nameEn": "Graves",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Graves19.png"
+    },
+    {
+      "id": "DA_Garen19",
+      "nameZh": "蓋倫",
+      "nameEn": "Garen",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Garen19.png"
+    },
+    {
+      "id": "DA_19_Ahri",
+      "nameZh": "阿璃",
+      "nameEn": "Ahri",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_19_Ahri.png"
+    },
+    {
+      "id": "DA_Leona19",
+      "nameZh": "雷歐娜",
+      "nameEn": "Leona",
+      "cost": 4,
+      "variant": null,
+      "icon": "DA_Leona19.png"
+    },
+    {
+      "id": "DA_Aphelios19",
+      "nameZh": "亞菲利歐",
+      "nameEn": "Aphelios",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Aphelios19.png"
+    },
+    {
+      "id": "DA_Nunu19",
+      "nameZh": "努努和威朗普",
+      "nameEn": "Nunu & Willump",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Nunu19.png"
+    },
+    {
+      "id": "DA_Taliyah19",
+      "nameZh": "塔莉雅",
+      "nameEn": "Taliyah",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Taliyah19.png"
+    },
+    {
+      "id": "DA_Nidalee19",
+      "nameZh": "奈德麗",
+      "nameEn": "Nidalee",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Nidalee19.png"
+    },
+    {
+      "id": "DA_MissFortune19",
+      "nameZh": "好運姐",
+      "nameEn": "Miss Fortune",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_MissFortune19.png"
+    },
+    {
+      "id": "DA_Zeri19",
+      "nameZh": "婕莉",
+      "nameEn": "Zeri",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Zeri19.png"
+    },
+    {
+      "id": "DA_Vladimir19",
+      "nameZh": "弗拉迪米爾",
+      "nameEn": "Vladimir",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Vladimir19.png"
+    },
+    {
+      "id": "DA_Teemo19",
+      "nameZh": "提摩",
+      "nameEn": "Teemo",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Teemo19.png"
+    },
+    {
+      "id": "DA_LeeSin19",
+      "nameZh": "李星",
+      "nameEn": "Lee Sin",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_LeeSin19.png"
+    },
+    {
+      "id": "DA_Pyke19",
+      "nameZh": "派克",
+      "nameEn": "Pyke",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Pyke19.png"
+    },
+    {
+      "id": "DA_Janna19",
+      "nameZh": "珍娜",
+      "nameEn": "Janna",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Janna19.png"
+    },
+    {
+      "id": "DA_Vi19",
+      "nameZh": "菲艾",
+      "nameEn": "Vi",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Vi19.png"
+    },
+    {
+      "id": "DA_DrMundo19",
+      "nameZh": "蒙多醫生",
+      "nameEn": "Dr. Mundo",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_DrMundo19.png"
+    },
+    {
+      "id": "DA_TwistedFate19",
+      "nameZh": "逆命",
+      "nameEn": "Twisted Fate",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_TwistedFate19.png"
+    },
+    {
+      "id": "DA_Rell19",
+      "nameZh": "銳兒",
+      "nameEn": "Rell",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Rell19.png"
+    },
+    {
+      "id": "DA_Gwen19",
+      "nameZh": "關",
+      "nameEn": "Gwen",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Gwen19.png"
+    },
+    {
+      "id": "DA_AkaliKDA19",
+      "nameZh": "阿卡莉",
+      "nameEn": "Akali",
+      "cost": 5,
+      "variant": "K/DA",
+      "icon": "DA_AkaliKDA19.png"
+    },
+    {
+      "id": "DA_Akali_TrueDamage19",
+      "nameZh": "阿卡莉",
+      "nameEn": "Akali",
+      "cost": 5,
+      "variant": "真實傷害",
+      "icon": "DA_Akali_TrueDamage19.png"
+    },
+    {
+      "id": "DA_Mordekaiser19",
+      "nameZh": "魔鬥凱薩",
+      "nameEn": "Mordekaiser",
+      "cost": 5,
+      "variant": null,
+      "icon": "DA_Mordekaiser19.png"
+    },
+    {
+      "id": "DA_BaronNashor19",
+      "nameZh": "巴龍納什",
+      "nameEn": "Baron Nashor",
+      "cost": 7,
+      "variant": null,
+      "icon": "DA_BaronNashor19.png"
+    },
+    {
+      "id": "DA_Smeech19",
+      "nameZh": "斯米奇",
+      "nameEn": "Smeech",
+      "cost": 7,
+      "variant": null,
+      "icon": "DA_Smeech19.png"
+    },
+    {
+      "id": "DA_Sona19",
+      "nameZh": "索娜",
+      "nameEn": "Sona",
+      "cost": 7,
+      "variant": null,
+      "icon": "DA_Sona19.png"
+    },
+    {
+      "id": "DA_Rakan19",
+      "nameZh": "銳空",
+      "nameEn": "Rakan",
+      "cost": 7,
+      "variant": null,
+      "icon": "DA_Rakan19.png"
+    }
+  ]
+}

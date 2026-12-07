@@ -1,0 +1,71 @@
+rules_version = '2';
+//
+// 警告：呢個檔案只係 tft-duo 要用嘅規則片段，唔係 mrli-thlch 成個專案嘅規則。
+//
+// 唔好用呢份檔案覆蓋 Firebase 專案而家嘅 firestore.rules。
+// `firebase deploy` 或者 `firebase deploy --only firestore:rules` 會用呢個檔案
+// 取代線上全部規則，handbook、任務清單、dashboard 等其他應用會一齊失去原有規則。
+//
+// 正確做法寫喺 README「Firestore 規則點樣合併」。
+// 只可以將下面嘅 function 同 `match /tft_duo/state/rooms/{code}` 抄入
+// 現有規則嘅 `match /databases/{database}/documents` 入面。
+// 如果現有檔案已經有同名 function，先改名，唔好覆蓋舊 function。
+//
+// 路徑只限：tft_duo/state/rooms/{6位數字}
+// 冇登入。知道密碼就可以讀寫呢一間房。唔可以 list 全部房，亦唔可以刪除。
+// 閒置 6 小時由客戶端判斷之後覆寫內容；規則本身唔會改其他 collection。
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function tftDuoIsCode(code) {
+      return code.matches('^[0-9]{6}$');
+    }
+
+    function tftDuoIsClient(id) {
+      return id == null || (id is string && id.size() >= 8 && id.size() <= 80);
+    }
+
+    function tftDuoIsSeat(seat) {
+      return seat is map
+        && seat.keys().hasOnly(['clientId'])
+        && tftDuoIsClient(seat.clientId);
+    }
+
+    function tftDuoIsUnitList(list, max) {
+      return list is list && list.size() <= max;
+    }
+
+    function tftDuoIsRoom(data, code) {
+      return data.keys().hasOnly(['code', 'createdAt', 'updatedAt', 'seats', 'boards', 'helpOrders'])
+        && data.code == code
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.seats is map
+        && data.seats.keys().hasOnly(['A', 'B'])
+        && tftDuoIsSeat(data.seats.A)
+        && tftDuoIsSeat(data.seats.B)
+        && data.boards is map
+        && data.boards.keys().hasOnly(['A', 'B'])
+        && tftDuoIsUnitList(data.boards.A, 20)
+        && tftDuoIsUnitList(data.boards.B, 20)
+        && data.helpOrders is map
+        && data.helpOrders.keys().hasOnly(['A', 'B'])
+        && tftDuoIsUnitList(data.helpOrders.A, 12)
+        && tftDuoIsUnitList(data.helpOrders.B, 12);
+    }
+
+    match /tft_duo/state/rooms/{code} {
+      allow get: if tftDuoIsCode(code);
+      allow list: if false;
+      allow create: if tftDuoIsCode(code)
+        && tftDuoIsRoom(request.resource.data, code)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if tftDuoIsCode(code)
+        && tftDuoIsRoom(request.resource.data, code)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

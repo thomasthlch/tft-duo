@@ -1,0 +1,562 @@
+{
+  "source": "https://www.datatft.com/comp/rank?season=19",
+  "sourceName": "DataTFT",
+  "credit": "陣容名單同等級來自 DataTFT 陣容榜嘅一次性快照，並非即時資料。",
+  "snapshotAt": "2026-12-06T20:30:53",
+  "gameVersion": "19.1b",
+  "season": "19",
+  "statsNote": "榜單有提供等級（S/A/B/C/D）。呢次快照冇平均排名；頁面只顯示等級同單位圖示。",
+  "comps": [
+    {
+      "id": "16415",
+      "name": "合奏十七 索娜",
+      "tier": "S",
+      "units": [
+        "DA_Garen19",
+        "DA_Swain19",
+        "DA_KSante19",
+        "DA_Galio19",
+        "DA_Leona19",
+        "DA_DrMundo19",
+        "DA_Smeech19",
+        "DA_19_Ahri",
+        "DA_Mel19",
+        "DA_Sona19"
+      ]
+    },
+    {
+      "id": "16418",
+      "name": "阿璃 亞盧妮",
+      "tier": "S",
+      "units": [
+        "DA_Garen19",
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_DrMundo19",
+        "DA_Viego19",
+        "DA_Yone19",
+        "DA_Alune19",
+        "DA_Malzahar19",
+        "DA_19_Ahri"
+      ]
+    },
+    {
+      "id": "16377",
+      "name": "爵士樂婕莉",
+      "tier": "A",
+      "units": [
+        "DA_Leona19",
+        "DA_KSante19",
+        "DA_Galio19",
+        "DA_Rell19",
+        "DA_DrMundo19",
+        "DA_Nunu19",
+        "DA_Bard19",
+        "DA_Smeech19",
+        "DA_Zeri19"
+      ]
+    },
+    {
+      "id": "16371",
+      "name": "主宰葛雷夫",
+      "tier": "A",
+      "units": [
+        "DA_Yorick19",
+        "DA_Zac19",
+        "DA_Graves19",
+        "DA_Taric19",
+        "DA_Pyke19",
+        "DA_Vayne19",
+        "DA_TwistedFate19",
+        "DA_Olaf19"
+      ]
+    },
+    {
+      "id": "16408",
+      "name": "拼多多阿璃梅爾",
+      "tier": "A",
+      "units": [
+        "DA_Garen19",
+        "DA_Leona19",
+        "DA_KSante19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_DrMundo19",
+        "DA_Smeech19",
+        "DA_Mel19",
+        "DA_19_Ahri"
+      ]
+    },
+    {
+      "id": "16409",
+      "name": "爵士樂貓咪吉茵珂絲",
+      "tier": "A",
+      "units": [
+        "DA_Shyvana19",
+        "DA_Galio19",
+        "DA_Annie19",
+        "DA_Braum19",
+        "DA_Yuumi19",
+        "DA_Mel19",
+        "DA_Smeech19",
+        "DA_Jinx19",
+        "DA_Lucian19"
+      ]
+    },
+    {
+      "id": "16413",
+      "name": "牛頭歐羅拉",
+      "tier": "A",
+      "units": [
+        "DA_Swain19",
+        "DA_Galio19",
+        "DA_Locke19",
+        "DA_Alistar19",
+        "DA_Pyke19",
+        "DA_Bard19",
+        "DA_Mel19",
+        "DA_Aurora19"
+      ]
+    },
+    {
+      "id": "16362",
+      "name": "艾克馬爾札哈",
+      "tier": "A",
+      "units": [
+        "DA_Amumu19",
+        "DA_Ekko19",
+        "DA_Braum19",
+        "DA_Leona19",
+        "DA_Neeko19",
+        "DA_Yuumi19",
+        "DA_Alune19",
+        "DA_Malzahar19"
+      ]
+    },
+    {
+      "id": "16352",
+      "name": "K/DA 妮可",
+      "tier": "A",
+      "units": [
+        "DA_Gragas19",
+        "DA_Ekko19",
+        "DA_Evelynn19",
+        "DA_Lillia19",
+        "DA_Leona19",
+        "DA_Neeko19",
+        "DA_Seraphine19_Indie",
+        "DA_AkaliKDA19"
+      ]
+    },
+    {
+      "id": "16350",
+      "name": "凱能強化",
+      "tier": "A",
+      "units": [
+        "DA_Nasus19",
+        "DA_Ekko19",
+        "DA_Lillia19",
+        "DA_Leona19",
+        "DA_KSante19",
+        "DA_Kennen19",
+        "DA_Jax19",
+        "DA_Senna19"
+      ]
+    },
+    {
+      "id": "16355",
+      "name": "雷尼克頓專屬強化",
+      "tier": "A",
+      "units": [
+        "DA_Swain19",
+        "DA_Galio19",
+        "DA_Shyvana19",
+        "DA_Renekton19",
+        "DA_Zoe19",
+        "DA_Ashe19",
+        "DA_Bard19"
+      ]
+    },
+    {
+      "id": "16365",
+      "name": "四射達瑞文",
+      "tier": "A",
+      "units": [
+        "DA_Braum19",
+        "DA_Gragas19",
+        "DA_Illaoi19",
+        "DA_Amumu19",
+        "DA_Draven19",
+        "DA_TwistedFate19",
+        "DA_Kaisa19",
+        "DA_Gnar19"
+      ]
+    },
+    {
+      "id": "16422",
+      "name": "4主宰 汎",
+      "tier": "A",
+      "units": [
+        "DA_Yorick19",
+        "DA_Zac19",
+        "DA_Olaf19",
+        "DA_Braum19",
+        "DA_Pyke19",
+        "DA_Gnar19",
+        "DA_Draven19",
+        "DA_TwistedFate19",
+        "DA_Vayne19"
+      ]
+    },
+    {
+      "id": "16414",
+      "name": "爵士樂汎",
+      "tier": "B",
+      "units": [
+        "DA_Rell19",
+        "DA_Swain19",
+        "DA_Galio19",
+        "DA_Pyke19",
+        "DA_Smeech19",
+        "DA_Vladimir19",
+        "DA_Vayne19",
+        "DA_TwistedFate19",
+        "DA_Samira19"
+      ]
+    },
+    {
+      "id": "16366",
+      "name": "舞者維爾戈阿姆姆",
+      "tier": "B",
+      "units": [
+        "DA_Amumu19",
+        "DA_Garen19",
+        "DA_Viego19",
+        "DA_Briar19",
+        "DA_Yorick19",
+        "DA_Camille19",
+        "DA_Olaf19",
+        "DA_Yone19"
+      ]
+    },
+    {
+      "id": "16367",
+      "name": "國風剎雅",
+      "tier": "B",
+      "units": [
+        "DA_Wukong19",
+        "DA_Leona19",
+        "DA_Rell19",
+        "DA_DrMundo19",
+        "DA_Alune19",
+        "DA_MissFortune19",
+        "DA_LeeSin19",
+        "DA_Janna19",
+        "DA_Xayah19"
+      ]
+    },
+    {
+      "id": "16372",
+      "name": "古典樂 燼",
+      "tier": "B",
+      "units": [
+        "DA_Thresh19",
+        "DA_Galio19",
+        "DA_Vladimir19",
+        "DA_Nasus19",
+        "DA_KSante19",
+        "DA_Smeech19",
+        "DA_Jhin19",
+        "DA_Lucian19",
+        "DA_Mel19"
+      ]
+    },
+    {
+      "id": "16396",
+      "name": "7離子火花吉茵珂絲",
+      "tier": "B",
+      "units": [
+        "DA_Shyvana19",
+        "DA_Leona19",
+        "DA_Tibbers19",
+        "DA_Gwen19",
+        "DA_Elise19",
+        "DA_DrMundo19",
+        "DA_Annie19",
+        "DA_Aurora19",
+        "DA_MissFortune19",
+        "DA_Jinx19"
+      ]
+    },
+    {
+      "id": "16407",
+      "name": "達瑞文維爾戈",
+      "tier": "B",
+      "units": [
+        "DA_Braum19",
+        "DA_Garen19",
+        "DA_Yorick19",
+        "DA_Draven19",
+        "DA_Viego19",
+        "DA_Yone19",
+        "DA_Gnar19"
+      ]
+    },
+    {
+      "id": "16398",
+      "name": "6護衛睿娜妲",
+      "tier": "B",
+      "units": [
+        "DA_Nasus19",
+        "DA_Lillia19",
+        "DA_Kennen19",
+        "DA_Leona19",
+        "DA_Garen19",
+        "DA_KSante19",
+        "DA_RenataGlasc19",
+        "DA_Jax19"
+      ]
+    },
+    {
+      "id": "16399",
+      "name": "4安可伊澤瑞爾",
+      "tier": "B",
+      "units": [
+        "DA_Nasus19",
+        "DA_Galio19",
+        "DA_Sett19",
+        "DA_KSante19",
+        "DA_Ezreal19",
+        "DA_Lucian19",
+        "DA_Jhin19",
+        "DA_Neeko19"
+      ]
+    },
+    {
+      "id": "16416",
+      "name": "冰甲專屬 伊羅旖",
+      "tier": "B",
+      "units": [
+        "DA_Illaoi19",
+        "DA_Thresh19",
+        "DA_Qiyana19",
+        "DA_Pyke19",
+        "DA_Samira19",
+        "DA_TwistedFate19",
+        "DA_Vayne19",
+        "DA_Draven19"
+      ]
+    },
+    {
+      "id": "16351",
+      "name": "高能流行希格斯",
+      "tier": "B",
+      "units": [
+        "DA_Kobuko19",
+        "DA_Swain19",
+        "DA_Garen19",
+        "DA_Tristana19",
+        "DA_Lulu19",
+        "DA_Seraphine19_Indie",
+        "DA_Teemo19",
+        "DA_Ziggs19"
+      ]
+    },
+    {
+      "id": "16347",
+      "name": "爆梗重拳賽特",
+      "tier": "C",
+      "units": [
+        "DA_Elise19",
+        "DA_KSante19",
+        "DA_Leona19",
+        "DA_Yone19",
+        "DA_Alune19",
+        "DA_Sett19",
+        "DA_Kayn19"
+      ]
+    },
+    {
+      "id": "16346",
+      "name": "狂斧漸強音 歐拉夫",
+      "tier": "C",
+      "units": [
+        "DA_Annie19",
+        "DA_Yorick19",
+        "DA_Zac19",
+        "DA_Ekko19",
+        "DA_Braum19",
+        "DA_Olaf19",
+        "DA_Gnar19"
+      ]
+    },
+    {
+      "id": "16402",
+      "name": "爵士樂凱爾",
+      "tier": "C",
+      "units": [
+        "DA_Yorick19",
+        "DA_Galio19",
+        "DA_Olaf19",
+        "DA_Swain19",
+        "DA_Kayle19",
+        "DA_Mel19",
+        "DA_Smeech19",
+        "DA_Camille19",
+        "DA_Bard19"
+      ]
+    },
+    {
+      "id": "16356",
+      "name": "安妮專屬強化",
+      "tier": "C",
+      "units": [
+        "DA_Tibbers19",
+        "DA_Shyvana19",
+        "DA_Elise19",
+        "DA_Gwen19",
+        "DA_Leona19",
+        "DA_Annie19",
+        "DA_Jinx19",
+        "DA_Aurora19"
+      ]
+    },
+    {
+      "id": "16363",
+      "name": "賭凱莎伊芙琳",
+      "tier": "C",
+      "units": [
+        "DA_Gragas19",
+        "DA_Lillia19",
+        "DA_Leona19",
+        "DA_Evelynn19",
+        "DA_AkaliKDA19",
+        "DA_Neeko19",
+        "DA_Kaisa19"
+      ]
+    },
+    {
+      "id": "16353",
+      "name": "賭卡特蓮娜",
+      "tier": "C",
+      "units": [
+        "DA_Nasus19",
+        "DA_KSante19",
+        "DA_Thresh19",
+        "DA_Katarina19",
+        "DA_Yone19",
+        "DA_Kayn19",
+        "DA_Viego19",
+        "DA_RenataGlasc19"
+      ]
+    },
+    {
+      "id": "16348",
+      "name": "莉莉亞強化",
+      "tier": "D",
+      "units": [
+        "DA_Gragas19",
+        "DA_Lillia19",
+        "DA_Ekko19",
+        "DA_Leona19",
+        "DA_Evelynn19",
+        "DA_AkaliKDA19",
+        "DA_Neeko19",
+        "DA_Kaisa19"
+      ]
+    },
+    {
+      "id": "16349",
+      "name": "伊莉絲強化",
+      "tier": "D",
+      "units": [
+        "DA_Elise19",
+        "DA_Illaoi19",
+        "DA_Annie19",
+        "DA_Sett19",
+        "DA_Galio19",
+        "DA_Swain19",
+        "DA_Shyvana19",
+        "DA_Gwen19"
+      ]
+    },
+    {
+      "id": "16360",
+      "name": "爵士專屬路西恩",
+      "tier": "D",
+      "units": [
+        "DA_Galio19",
+        "DA_Sett19",
+        "DA_KSante19",
+        "DA_Nasus19",
+        "DA_Lucian19",
+        "DA_Bard19",
+        "DA_Ezreal19"
+      ]
+    },
+    {
+      "id": "16370",
+      "name": "心之鋼亞菲利歐",
+      "tier": "D",
+      "units": [
+        "DA_DrMundo19",
+        "DA_Leona19",
+        "DA_Kayn19",
+        "DA_Yone19",
+        "DA_Nunu19",
+        "DA_KSante19",
+        "DA_Sett19",
+        "DA_Ezreal19",
+        "DA_Alune19",
+        "DA_Aphelios19"
+      ]
+    },
+    {
+      "id": "16397",
+      "name": "7五殺凱爾",
+      "tier": "D",
+      "units": [
+        "DA_Yorick19",
+        "DA_Swain19",
+        "DA_Mordekaiser19",
+        "DA_Locke19",
+        "DA_Viego19",
+        "DA_Kayle19",
+        "DA_Karthus19",
+        "DA_Gnar19",
+        "DA_Olaf19"
+      ]
+    },
+    {
+      "id": "16373",
+      "name": "真實傷害 犽宿",
+      "tier": "D",
+      "units": [
+        "DA_Leona19",
+        "DA_Ekko19",
+        "DA_Kennen19",
+        "DA_Yasuo19",
+        "DA_Akali_TrueDamage19",
+        "DA_Pyke19",
+        "DA_Vi19",
+        "DA_Qiyana19",
+        "DA_Yone19"
+      ]
+    },
+    {
+      "id": "16417",
+      "name": "寒冰露璐",
+      "tier": "D",
+      "units": [
+        "DA_Annie19",
+        "DA_Renekton19",
+        "DA_Taric19",
+        "DA_Graves19",
+        "DA_Ashe19",
+        "DA_Lulu19",
+        "DA_Syndra19",
+        "DA_Ziggs19"
+      ]
+    }
+  ]
+}

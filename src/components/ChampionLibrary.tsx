@@ -1,0 +1,111 @@
+import { useMemo, useState } from "react";
+import {
+  CHAMPIONS,
+  COST_FILTERS,
+  championMatches,
+  championName,
+  type Champion,
+} from "../data/champions";
+import { UnitIcon } from "./UnitIcon";
+
+export function ChampionLibrary({
+  mode,
+  onMode,
+  addTarget,
+  onAddTarget,
+  showTarget,
+  blockedReason,
+  onAdd,
+}: {
+  mode: "board" | "help";
+  onMode: (mode: "board" | "help") => void;
+  addTarget: "me" | "mate";
+  onAddTarget: (target: "me" | "mate") => void;
+  showTarget: boolean;
+  blockedReason: string | null;
+  onAdd: (champion: Champion) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [cost, setCost] = useState<number | null>(null);
+  const visible = useMemo(
+    () =>
+      CHAMPIONS.filter(
+        (champion) => (cost === null || champion.cost === cost) && championMatches(champion, query),
+      ),
+    [cost, query],
+  );
+
+  return (
+    <section className="library" aria-label="英雄庫">
+      <div className="library-head">
+        <h2>英雄庫</h2>
+        <p>Set 19 · {CHAMPIONS.length} 隻 · 撳圖示加入</p>
+      </div>
+      <div className="segmented" role="group" aria-label="加入邊度">
+        <button type="button" aria-pressed={mode === "board"} onClick={() => onMode("board")}>
+          加到棋盤
+        </button>
+        <button type="button" aria-pressed={mode === "help"} onClick={() => onMode("help")}>
+          加到幫忙順序
+        </button>
+      </div>
+      {showTarget ? (
+        <div className="segmented" role="group" aria-label="加給邊個">
+          <button type="button" aria-pressed={addTarget === "me"} onClick={() => onAddTarget("me")}>
+            加去我
+          </button>
+          <button
+            type="button"
+            aria-pressed={addTarget === "mate"}
+            onClick={() => onAddTarget("mate")}
+          >
+            加去隊友
+          </button>
+        </div>
+      ) : null}
+      <label className="search-field">
+        <span>搜尋</span>
+        <input
+          value={query}
+          placeholder="中文名，例如 阿璃"
+          inputMode="search"
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </label>
+      <div className="cost-row" role="group" aria-label="費用">
+        <button type="button" aria-pressed={cost === null} onClick={() => setCost(null)}>
+          全部
+        </button>
+        {COST_FILTERS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={cost === value}
+            onClick={() => setCost(value)}
+          >
+            {value} 費
+          </button>
+        ))}
+      </div>
+      {blockedReason ? <p className="library-note">{blockedReason}</p> : null}
+      {visible.length === 0 ? <p className="empty-copy">搵唔到符合嘅英雄。</p> : null}
+      <div className="library-grid">
+        {visible.map((champion) => (
+          <button
+            key={champion.id}
+            type="button"
+            className="library-unit"
+            data-cost={champion.cost}
+            disabled={Boolean(blockedReason)}
+            aria-label={`加入 ${championName(champion)}`}
+            onClick={() => onAdd(champion)}
+          >
+            <UnitIcon champion={champion} size={56} />
+            <span>{championName(champion)}</span>
+            <small>{champion.cost} 費</small>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
