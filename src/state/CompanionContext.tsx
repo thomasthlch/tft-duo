@@ -49,6 +49,7 @@ import {
   type SoloState,
 } from "../lib/solo";
 import type { SeatColumnModel } from "../components/SeatColumn";
+import { useLayoutMode } from "./LayoutModeContext";
 
 const LAST_ROOM = "tft-duo:last-room";
 
@@ -96,6 +97,8 @@ function columnSeat(columnId: string): SeatId | null {
 export function CompanionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const layout = useLayoutMode();
+  const showBothSeats = layout.mode === "onepage" && layout.wide;
   const urlCode = roomCodeFromLocation(location.pathname, location.search);
   const clientId = useMemo(() => getClientId(), []);
   const [solo, setSolo] = useState<SoloState>(() => loadSolo());
@@ -264,17 +267,17 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
         showClaim: false,
         showRelease: false,
       };
-      if (!editForTeammate) return [mine];
+      if (!editForTeammate && !showBothSeats) return [mine];
       return [
         mine,
         {
           id: "solo-mate",
           title: "隊友",
-          subtitle: "只係呢部機，入房之後先同步",
+          subtitle: editForTeammate ? "只係呢部機，入房之後先同步" : "睇緊。要改先開「代隊友改」",
           helpTitle: "隊友想我幫手",
           board: solo.mateBoard,
           helpOrder: solo.mateHelpOrder,
-          editable: true,
+          editable: editForTeammate,
           showClaim: false,
           showRelease: false,
         },
@@ -300,7 +303,7 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
         showRelease: mine,
       };
     });
-  }, [room, activeCode, solo, editForTeammate, mySeat, clientId]);
+  }, [room, activeCode, solo, editForTeammate, showBothSeats, mySeat, clientId]);
 
   async function run(op: Parameters<typeof commitRoom>[1]) {
     if (!activeCode) return;

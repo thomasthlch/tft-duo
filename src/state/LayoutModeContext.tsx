@@ -20,7 +20,7 @@ interface LayoutModeValue {
   mode: LayoutMode;
   /** 用家撳過版面掣。未撳過就跟視窗寬度，拉闊縮細都會改。 */
   chosen: boolean;
-  /** 視窗寬度達到一頁並排嘅斷點。建議陣容欄只喺一頁睇咪而且夠闊先出現。 */
+  /** 視窗寬度達到一頁並排嘅斷點。建議陣容欄只喺一頁睇哂而且夠闊先出現。 */
   wide: boolean;
   choose: (mode: LayoutMode) => void;
 }

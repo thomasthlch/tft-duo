@@ -10,7 +10,7 @@ import {
 } from "./layoutMode";
 
 describe("版面模式", () => {
-  it("未揀過：闊畫面用一頁睇咪，窄畫面用分頁", () => {
+  it("未揀過：闊畫面用一頁睇哂，窄畫面用分頁", () => {
     expect(defaultLayoutMode(WIDE_LAYOUT_MIN_PX)).toBe("onepage");
     expect(defaultLayoutMode(1440)).toBe("onepage");
     expect(defaultLayoutMode(WIDE_LAYOUT_MIN_PX - 1)).toBe("tabs");
@@ -18,7 +18,7 @@ describe("版面模式", () => {
     expect(WIDE_LAYOUT_MIN_PX).toBe(1100);
   });
 
-  it("只承認分頁同埋一頁睇咪", () => {
+  it("只承認分頁同埋一頁睇哂", () => {
     expect(parseLayoutMode("tabs")).toBe("tabs");
     expect(parseLayoutMode("onepage")).toBe("onepage");
     expect(parseLayoutMode(null)).toBeNull();

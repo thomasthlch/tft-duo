@@ -56,7 +56,7 @@ function LayoutSwitch() {
           分頁
         </button>
         <button type="button" aria-pressed={mode === "onepage"} onClick={() => choose("onepage")}>
-          一頁睇咪
+          一頁睇哂
         </button>
       </div>
     </div>

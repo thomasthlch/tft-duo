@@ -12,11 +12,11 @@ if (!root) throw new Error("找不到 #root");
 createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
-      <CompanionProvider>
-        <LayoutModeProvider>
+      <LayoutModeProvider>
+        <CompanionProvider>
           <App />
-        </LayoutModeProvider>
-      </CompanionProvider>
+        </CompanionProvider>
+      </LayoutModeProvider>
     </BrowserRouter>
   </StrictMode>,
 );
