@@ -18,7 +18,7 @@ export function HelpOrder({
   const [dragOver, setDragOver] = useState<number | null>(null);
 
   if (units.length === 0) {
-    return <p className="empty-copy">未有幫忙順序。喺英雄庫揀「加到幫忙順序」。</p>;
+    return <p className="empty-copy">未有幫忙順序。撳「加到幫忙順序」，或者拖一隻落呢度。</p>;
   }
 
   function indexAt(clientY: number, fallback: number): number {

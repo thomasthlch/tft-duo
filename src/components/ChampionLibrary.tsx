@@ -4,8 +4,10 @@ import {
   COST_FILTERS,
   championMatches,
   championName,
+  iconUrl,
   type Champion,
 } from "../data/champions";
+import { consumeSuppressedClick, trackDrag } from "./dragSession";
 import { UnitIcon } from "./UnitIcon";
 
 export function ChampionLibrary({
@@ -39,7 +41,7 @@ export function ChampionLibrary({
     <section className="library" aria-label="英雄庫">
       <div className="library-head">
         <h2>英雄庫</h2>
-        <p>Set 19 · {CHAMPIONS.length} 隻 · 撳圖示加入</p>
+        <p>Set 19 · {CHAMPIONS.length} 隻。撳加入，拖去棋盤都得。</p>
       </div>
       <div className="segmented" role="group" aria-label="加入邊度">
         <button type="button" aria-pressed={mode === "board"} onClick={() => onMode("board")}>
@@ -98,7 +100,20 @@ export function ChampionLibrary({
             data-cost={champion.cost}
             disabled={Boolean(blockedReason)}
             aria-label={`加入 ${championName(champion)}`}
-            onClick={() => onAdd(champion)}
+            onPointerDown={(event) => {
+              if (blockedReason) return;
+              const label = championName(champion);
+              trackDrag(event, () => ({
+                kind: "library",
+                championId: champion.id,
+                label,
+                icon: iconUrl(champion),
+              }));
+            }}
+            onClick={(event) => {
+              if (consumeSuppressedClick(event)) return;
+              onAdd(champion);
+            }}
           >
             <UnitIcon champion={champion} size={56} />
             <span>{championName(champion)}</span>

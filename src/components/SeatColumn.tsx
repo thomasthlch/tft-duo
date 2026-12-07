@@ -51,13 +51,29 @@ export function SeatColumn({
           </button>
         ) : null}
       </header>
-      <div className="seat-block">
+      <div
+        className="seat-block board-drop"
+        data-drop="board"
+        data-column={column.id}
+        data-editable={column.editable ? "1" : "0"}
+      >
         <h3>棋盤</h3>
-        <BoardGrid units={column.board} editable={column.editable} onRemove={onRemoveBoard} />
+        <p className="help-hint">撳走移除。拖去另一邊就搬過去，拖出棋盤就移除。</p>
+        <BoardGrid
+          columnId={column.id}
+          units={column.board}
+          editable={column.editable}
+          onRemove={onRemoveBoard}
+        />
       </div>
-      <div className="seat-block">
+      <div
+        className="seat-block help-drop"
+        data-drop="help"
+        data-column={column.id}
+        data-editable={column.editable ? "1" : "0"}
+      >
         <h3>{column.helpTitle}</h3>
-        <p className="help-hint">呢度係想對方幫手嘅卡，唔係場上已經有嘅棋。撳走移除，拖 ⋮⋮ 改次序。</p>
+        <p className="help-hint">呢度係想對方幫手嘅卡，唔係場上已經有嘅棋。撳走移除，拖 ⋮⋮ 改次序。英雄庫亦可以拖一隻落呢度。</p>
         <HelpOrder
           units={column.helpOrder}
           editable={column.editable}
