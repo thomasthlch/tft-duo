@@ -63,31 +63,41 @@ export function HelpOrder({
             <span className="help-rank" aria-hidden="true">
               {index + 1}
             </span>
-            {editable ? (
-              <button
-                type="button"
-                className="drag-handle"
-                aria-label={`拖曳 ${label} 改次序`}
-                onPointerDown={(event) => startDrag(event, index)}
-              >
-                ⋮⋮
-              </button>
-            ) : null}
+            <span className="portrait-stack">
+              <span className="portrait">
+                <UnitIcon champion={champion} size={40} />
+                {editable ? (
+                  <button
+                    type="button"
+                    className="remove-x"
+                    aria-label={`移除幫忙 ${label}`}
+                    onPointerDown={(event) => {
+                      event.stopPropagation();
+                      event.preventDefault();
+                    }}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      onRemove(unit.iid);
+                    }}
+                  >
+                    ×
+                  </button>
+                ) : null}
+              </span>
+              {editable ? (
+                <button
+                  type="button"
+                  className="drag-handle"
+                  aria-label={`拖曳 ${label} 改次序`}
+                  onPointerDown={(event) => startDrag(event, index)}
+                >
+                  ⋮⋮
+                </button>
+              ) : null}
+            </span>
             <div className="help-main">
-              <UnitIcon champion={champion} size={40} />
               <span>{label}</span>
             </div>
-            {editable ? (
-              <button
-                type="button"
-                className="remove-x"
-                aria-label={`移除幫忙 ${label}`}
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={() => onRemove(unit.iid)}
-              >
-                ×
-              </button>
-            ) : null}
           </li>
         );
       })}

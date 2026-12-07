@@ -48,40 +48,39 @@ export function ChampionLibrary({
     <section className="library" aria-label="英雄庫">
       <div className="library-head">
         <h2>英雄庫</h2>
-        <p>Set 19 · {CHAMPIONS.length} 隻。撳加入，拖去棋盤都得。</p>
+        <p>Set 19 · {CHAMPIONS.length}</p>
       </div>
-      <div className="segmented" role="group" aria-label="加入邊度">
-        <button type="button" aria-pressed={mode === "board"} onClick={() => onMode("board")}>
-          加到棋盤
-        </button>
-        <button type="button" aria-pressed={mode === "help"} onClick={() => onMode("help")}>
-          加到幫忙順序
-        </button>
-      </div>
-      {showTarget ? (
-        <div className="segmented" role="group" aria-label="加給邊個">
-          <button type="button" aria-pressed={addTarget === "me"} onClick={() => onAddTarget("me")}>
-            加去我
+      <div className="lib-toolbar">
+        <label className="search-field">
+          <span className="sr-only">搜尋</span>
+          <input
+            value={query}
+            placeholder="搜尋，例如 阿璃"
+            aria-label="搜尋"
+            inputMode="search"
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </label>
+        <div className="segmented" role="group" aria-label="加入邊度">
+          <button type="button" aria-pressed={mode === "board"} onClick={() => onMode("board")}>
+            加到棋盤
           </button>
-          <button
-            type="button"
-            aria-pressed={addTarget === "mate"}
-            onClick={() => onAddTarget("mate")}
-          >
-            加去隊友
+          <button type="button" aria-pressed={mode === "help"} onClick={() => onMode("help")}>
+            加到幫忙順序
           </button>
         </div>
-      ) : null}
-      <label className="search-field">
-        <span>搜尋</span>
-        <input
-          value={query}
-          placeholder="中文名，例如 阿璃"
-          inputMode="search"
-          onChange={(event) => setQuery(event.target.value)}
-        />
-      </label>
-      <div className="segmented" role="group" aria-label="點樣分類">
+        {showTarget ? (
+          <div className="segmented" role="group" aria-label="加給邊個">
+            <button type="button" aria-pressed={addTarget === "me"} onClick={() => onAddTarget("me")}>
+              加去我
+            </button>
+            <button type="button" aria-pressed={addTarget === "mate"} onClick={() => onAddTarget("mate")}>
+              加去隊友
+            </button>
+          </div>
+        ) : null}
+      </div>
+      <div className="segmented lib-classify" role="group" aria-label="點樣分類">
         <button
           type="button"
           aria-pressed={classify === "cost"}
@@ -167,7 +166,7 @@ export function ChampionLibrary({
               onAdd(champion);
             }}
           >
-            <UnitIcon champion={champion} size={56} />
+            <UnitIcon champion={champion} size={48} />
             <span>{championName(champion)}</span>
             <small>{champion.cost} 費</small>
           </button>
