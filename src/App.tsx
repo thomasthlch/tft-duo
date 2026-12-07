@@ -1,5 +1,6 @@
 import { NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Disclaimer } from "./components/Disclaimer";
+import { RoomBar } from "./components/RoomBar";
 import type { LayoutMode } from "./lib/layoutMode";
 import { CompanionPage } from "./pages/CompanionPage";
 import { CompsPage } from "./pages/CompsPage";
@@ -69,15 +70,26 @@ function Shell() {
 
   return (
     <div className={`app-shell layout-${mode}`} data-layout={mode}>
+      <RoomBar />
       <header className="topbar">
         <div>
           <p className="eyebrow">手機或第二螢幕</p>
           <h1>雙人戰棋幫手</h1>
         </div>
-        <p className="top-note">唔會讀取遊戲，只顯示你自己撳低嘅卡。</p>
+        <LayoutSwitch />
       </header>
-      <LayoutSwitch />
-      <Disclaimer />
+      <details className="fold">
+        <summary>Riot 免責聲明</summary>
+        <Disclaimer />
+      </details>
+      {app.banner ? (
+        <details className="fold">
+          <summary>有提示</summary>
+          <p className="banner" role="status">
+            {app.banner}
+          </p>
+        </details>
+      ) : null}
       {app.toast ? (
         <p className="toast" role="status">
           {app.toast}

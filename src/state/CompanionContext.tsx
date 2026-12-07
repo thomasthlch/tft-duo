@@ -40,9 +40,11 @@ import {
 import {
   getClientId,
   isSoloDirty,
+  loadCollab,
   loadEditForTeammate,
   loadSolo,
   newIid,
+  saveCollab,
   saveEditForTeammate,
   saveSolo,
   setSoloDirty,
@@ -84,6 +86,9 @@ interface CompanionValue {
   removeHelp: (columnId: string, iid: string) => Promise<void>;
   reorderHelp: (columnId: string, from: number, to: number) => Promise<void>;
   handleDragDrop: (item: DragItem, zone: DropZone | null) => void;
+  collabId: string | null;
+  setCollabGroup: (collabId: string | null) => Promise<void>;
+  replaceLineup: (columnId: string, place: "board" | "help", championIds: string[]) => Promise<boolean>;
 }
 
 const CompanionContext = createContext<CompanionValue | null>(null);
@@ -116,6 +121,7 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
   const [libraryMode, setLibraryMode] = useState<LibraryMode>("board");
   const [addTarget, setAddTarget] = useState<AddTarget>("me");
   const [codeDraft, setCodeDraft] = useState("");
+  const [soloCollab, setSoloCollab] = useState<string | null>(() => loadCollab());
   const pushed = useRef(false);
 
   const mySeat = room ? mySeatOf(room.seats, clientId) : null;
@@ -507,6 +513,52 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  async function replaceLineup(columnId: string, place: "board" | "help", championIds: string[]) {
+    const column = columnFor(columnId);
+    if (!column?.editable) {
+      setToast(column?.title === "隊友" || columnId === "solo-mate" ? DENY_MATE : DENY_SEAT);
+      return false;
+    }
+    const max = place === "board" ? MAX_BOARD : MAX_HELP;
+    if (championIds.length > max) {
+      setToast(place === "board" ? "棋盤最多 20 隻" : "幫忙順序最多 12 隻");
+      return false;
+    }
+    const units = championIds.map((championId) => ({ iid: newIid(), championId }));
+    if (!room || !activeCode) {
+      const key = soloListKey(columnId, place);
+      if (!key) return false;
+      editSolo((state) => ({ ...state, [key]: units }));
+      return true;
+    }
+    const seat = columnSeat(columnId);
+    if (!seat) return false;
+    try {
+      const result = await commitRoom(activeCode, { type: "replaceUnits", seat, place, units });
+      if (result.reset) setToast("呢組密碼閒置超過 6 小時，已開新一局");
+      else if (!result.applied) setToast("換唔到");
+      return result.applied && !result.reset;
+    } catch (error) {
+      setBanner(explainSyncError(error));
+      return false;
+    }
+  }
+
+  async function setCollabGroup(collabId: string | null) {
+    if (!room || !activeCode) {
+      saveCollab(collabId);
+      setSoloCollab(collabId);
+      return;
+    }
+    try {
+      const result = await commitRoom(activeCode, { type: "setCollab", collabId });
+      if (result.reset) setToast("呢組密碼閒置超過 6 小時，已開新一局");
+      else if (!result.applied) setToast("記唔到呢組合作");
+    } catch (error) {
+      setBanner(explainSyncError(error));
+    }
+  }
+
   function handleDragDrop(item: DragItem, zone: DropZone | null) {
     const seats: SeatDropInfo[] = columns.map((column) => ({
       columnId: column.id,
@@ -597,6 +649,9 @@ export function CompanionProvider({ children }: { children: ReactNode }) {
     removeHelp: (columnId, iid) => removeFrom(columnId, "help", iid),
     reorderHelp,
     handleDragDrop,
+    collabId: room && activeCode ? room.collabId : soloCollab,
+    setCollabGroup,
+    replaceLineup,
   };
 
   return <CompanionContext.Provider value={value}>{children}</CompanionContext.Provider>;

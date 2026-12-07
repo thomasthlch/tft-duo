@@ -292,6 +292,28 @@ describe("棋盤同幫忙順序", () => {
     expect(blocked.room.boards.A).toHaveLength(20);
   });
 
+  it("取代成隊會換走舊棋，唔會併埋；合作組號可以記住同清走", () => {
+    let room = seatA();
+    room = reduceRoom(room, "123456", { type: "addBoard", seat: "A", unit: unit("old") }, NOW + 2).room;
+    const replaced = reduceRoom(
+      room,
+      "123456",
+      { type: "replaceUnits", seat: "A", place: "board", units: [unit("new", "DA_Sona19")] },
+      NOW + 3,
+    );
+    expect(replaced.applied).toBe(true);
+    expect(replaced.room.boards.A).toEqual([unit("new", "DA_Sona19")]);
+    expect(replaced.room.helpOrders.A).toEqual([]);
+    const collab = reduceRoom(replaced.room, "123456", { type: "setCollab", collabId: "12" }, NOW + 4);
+    expect(collab.room.collabId).toBe("12");
+    expect(collab.room.boards.A).toEqual([unit("new", "DA_Sona19")]);
+    const cleared = reduceRoom(collab.room, "123456", { type: "setCollab", collabId: null }, NOW + 5);
+    expect(cleared.room.collabId).toBeNull();
+    const bad = reduceRoom(cleared.room, "123456", { type: "setCollab", collabId: "41" }, NOW + 6);
+    expect(bad.applied).toBe(false);
+    expect(bad.room.collabId).toBeNull();
+  });
+
   it("已入座先至可以用本機草稿覆蓋自己嗰邊", () => {
     const room = seatA();
     const replaced = reduceRoom(

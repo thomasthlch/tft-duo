@@ -1,6 +1,6 @@
 import { CHAMPION_BY_ID, iconUrl } from "../data/champions";
 import type { UnitRef } from "../lib/room";
-import { consumeSuppressedClick, trackDrag } from "./dragSession";
+import { trackDrag } from "./dragSession";
 import { UnitIcon, unitLabel } from "./UnitIcon";
 
 export function BoardGrid({
@@ -16,37 +16,50 @@ export function BoardGrid({
 }) {
   return (
     <div className={`board-grid ${units.length === 0 ? "is-empty" : ""}`}>
-      {units.length === 0 ? <p className="empty-copy">未有棋子。撳英雄庫，或者拖一隻落呢度。</p> : null}
+      {units.length === 0 ? <p className="empty-copy">未有棋。拖落嚟，或者撳英雄庫。</p> : null}
       {units.map((unit) => {
         const champion = CHAMPION_BY_ID.get(unit.championId);
         const label = unitLabel(champion, unit.championId);
         return (
-          <button
-            key={unit.iid}
-            type="button"
-            className="board-unit"
-            data-cost={champion?.cost ?? 0}
-            disabled={!editable}
-            aria-label={editable ? `移除 ${label}` : label}
-            onPointerDown={(event) => {
-              if (!editable) return;
-              trackDrag(event, () => ({
-                kind: "board",
-                championId: unit.championId,
-                label,
-                columnId,
-                iid: unit.iid,
-                icon: champion ? iconUrl(champion) : null,
-              }));
-            }}
-            onClick={(event) => {
-              if (consumeSuppressedClick(event)) return;
-              if (editable) onRemove(unit.iid);
-            }}
-          >
-            <UnitIcon champion={champion} size={64} />
-            <span className="board-unit-name">{label}</span>
-          </button>
+          <div key={unit.iid} className="board-unit" data-cost={champion?.cost ?? 0}>
+            {editable ? (
+              <button
+                type="button"
+                className="drag-handle"
+                aria-label={`拖曳 ${label}`}
+                onPointerDown={(event) => {
+                  event.stopPropagation();
+                  trackDrag(event, () => ({
+                    kind: "board",
+                    championId: unit.championId,
+                    label,
+                    columnId,
+                    iid: unit.iid,
+                    icon: champion ? iconUrl(champion) : null,
+                  }));
+                }}
+              >
+                ⋮⋮
+              </button>
+            ) : (
+              <span className="drag-handle is-spacer" aria-hidden="true" />
+            )}
+            <span className="portrait">
+              <UnitIcon champion={champion} size={44} />
+              <span className="board-unit-name">{label}</span>
+            </span>
+            {editable ? (
+              <button
+                type="button"
+                className="remove-x"
+                aria-label={`移除 ${label}`}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => onRemove(unit.iid)}
+              >
+                ×
+              </button>
+            ) : null}
+          </div>
         );
       })}
     </div>

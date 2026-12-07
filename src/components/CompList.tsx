@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { CHAMPION_BY_ID, championMatches, championName } from "../data/champions";
 import { COMP_META, COMP_TIERS, COMPS } from "../data/comps";
+import { LineupApply } from "./LineupApply";
 import { UnitIcon } from "./UnitIcon";
 
 export function snapshotWhen(): string {
@@ -53,6 +54,7 @@ export function CompList({ compact = false }: { compact?: boolean }) {
               <span className={`tier tier-${comp.tier}`}>{comp.tier}</span>
               <h3>{comp.name}</h3>
             </header>
+            <LineupApply championIds={comp.units} teamName={comp.name} />
             <div className="comp-units">
               {comp.units.map((id, index) => {
                 const champion = CHAMPION_BY_ID.get(id);

@@ -102,6 +102,16 @@ VITE_FIREBASE_USE_EMULATOR=true npm run dev
 5. 發布前用規則模擬器確認：用 6 位密碼 `get` 呢條路徑得；`list` 成個 `rooms` 唔得；其他 collection 仍然跟返舊規則。
 6. 規則只開放呢條隔離路徑。知道密碼嘅人可以讀寫該房（因為 v1 冇登入）；唔可以列出其他房，亦唔可以刪除文件。
 
+今場合作會喺房間文件加多一個欄位 `collabId`。合併時，`tftDuoIsRoom` 嘅 `keys().hasOnly` 要包括 `'collabId'`，並且加：
+
+```
+function tftDuoIsCollab(id) {
+  return id == null || (id is string && id.matches('^([1-9]|[1-3][0-9]|40)$'));
+}
+```
+
+`tftDuoIsRoom` 入面要有 `tftDuoIsCollab(data.collabId)`。`null` 代表未揀；`"1"` 至 `"40"` 係靜態合作組號。未把呢段併入線上規則之前，唔好部署呢個 Hosting build，否則每次寫房都會被舊規則拒絕（舊規則唔容許多出 `collabId`）。唔好因此部署成份 `firestore.rules`。
+
 ## 資料
 
 - 英雄：Data Dragon `16.23.1` 嘅 `tft-champion.json`，94 隻 Set 19 單位，ID 好似 `DA_19_Ahri`，圖示係單張 PNG 而唔係舊 spritesheet。名稱用 `zh_TW`（Data Dragon 冇 `zh_HK`，請求會 403），英文名做後備。兩隻阿卡莉會標明 K/DA 同真實傷害。

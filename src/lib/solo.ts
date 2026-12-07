@@ -4,6 +4,7 @@ const SOLO_KEY = "tft-duo:solo:v1";
 const DIRTY_KEY = "tft-duo:solo-dirty";
 const CLIENT_KEY = "tft-duo:client";
 const EDIT_MATE_KEY = "tft-duo:edit-mate";
+const COLLAB_KEY = "tft-duo:collab";
 
 export interface SoloState {
   board: UnitRef[];
@@ -72,6 +73,20 @@ export function loadEditForTeammate(): boolean {
 
 export function saveEditForTeammate(enabled: boolean): void {
   localStorage.setItem(EDIT_MATE_KEY, enabled ? "1" : "0");
+}
+
+export function loadCollab(): string | null {
+  try {
+    const value = localStorage.getItem(COLLAB_KEY);
+    return value && /^([1-9]|[1-3][0-9]|40)$/.test(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveCollab(id: string | null): void {
+  if (!id) localStorage.removeItem(COLLAB_KEY);
+  else localStorage.setItem(COLLAB_KEY, id);
 }
 
 export function newIid(): string {

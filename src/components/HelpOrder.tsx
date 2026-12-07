@@ -73,16 +73,21 @@ export function HelpOrder({
                 ⋮⋮
               </button>
             ) : null}
-            <button
-              type="button"
-              className="help-main"
-              disabled={!editable}
-              aria-label={editable ? `移除幫忙 ${label}` : label}
-              onClick={() => editable && onRemove(unit.iid)}
-            >
-              <UnitIcon champion={champion} size={48} />
+            <div className="help-main">
+              <UnitIcon champion={champion} size={40} />
               <span>{label}</span>
-            </button>
+            </div>
+            {editable ? (
+              <button
+                type="button"
+                className="remove-x"
+                aria-label={`移除幫忙 ${label}`}
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={() => onRemove(unit.iid)}
+              >
+                ×
+              </button>
+            ) : null}
           </li>
         );
       })}

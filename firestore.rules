@@ -35,9 +35,14 @@ service cloud.firestore {
       return list is list && list.size() <= max;
     }
 
+    function tftDuoIsCollab(id) {
+      return id == null || (id is string && id.matches('^([1-9]|[1-3][0-9]|40)$'));
+    }
+
     function tftDuoIsRoom(data, code) {
-      return data.keys().hasOnly(['code', 'createdAt', 'updatedAt', 'seats', 'boards', 'helpOrders'])
+      return data.keys().hasOnly(['code', 'createdAt', 'updatedAt', 'seats', 'boards', 'helpOrders', 'collabId'])
         && data.code == code
+        && tftDuoIsCollab(data.collabId)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp
         && data.seats is map

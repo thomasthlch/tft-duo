@@ -7,6 +7,7 @@ import {
   iconUrl,
   type Champion,
 } from "../data/champions";
+import { BANDS, CLASSES, championHasTrait } from "../data/traits";
 import { consumeSuppressedClick, trackDrag } from "./dragSession";
 import { UnitIcon } from "./UnitIcon";
 
@@ -28,13 +29,19 @@ export function ChampionLibrary({
   onAdd: (champion: Champion) => void;
 }) {
   const [query, setQuery] = useState("");
+  const [classify, setClassify] = useState<"cost" | "class" | "band">("cost");
   const [cost, setCost] = useState<number | null>(null);
+  const [traitId, setTraitId] = useState<string | null>(null);
+  const traitOptions = classify === "class" ? CLASSES : classify === "band" ? BANDS : [];
   const visible = useMemo(
     () =>
-      CHAMPIONS.filter(
-        (champion) => (cost === null || champion.cost === cost) && championMatches(champion, query),
-      ),
-    [cost, query],
+      CHAMPIONS.filter((champion) => {
+        if (!championMatches(champion, query)) return false;
+        if (classify === "cost") return cost === null || champion.cost === cost;
+        if (!traitId) return true;
+        return championHasTrait(champion.id, traitId);
+      }),
+    [classify, cost, query, traitId],
   );
 
   return (
@@ -74,21 +81,66 @@ export function ChampionLibrary({
           onChange={(event) => setQuery(event.target.value)}
         />
       </label>
-      <div className="cost-row" role="group" aria-label="費用">
-        <button type="button" aria-pressed={cost === null} onClick={() => setCost(null)}>
-          全部
+      <div className="segmented" role="group" aria-label="點樣分類">
+        <button
+          type="button"
+          aria-pressed={classify === "cost"}
+          onClick={() => {
+            setClassify("cost");
+            setTraitId(null);
+          }}
+        >
+          費用
         </button>
-        {COST_FILTERS.map((value) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={cost === value}
-            onClick={() => setCost(value)}
-          >
-            {value} 費
-          </button>
-        ))}
+        <button
+          type="button"
+          aria-pressed={classify === "class"}
+          onClick={() => {
+            setClassify("class");
+            setCost(null);
+          }}
+        >
+          職業
+        </button>
+        <button
+          type="button"
+          aria-pressed={classify === "band"}
+          onClick={() => {
+            setClassify("band");
+            setCost(null);
+          }}
+        >
+          樂團
+        </button>
       </div>
+      {classify === "cost" ? (
+        <div className="cost-row" role="group" aria-label="費用">
+          <button type="button" aria-pressed={cost === null} onClick={() => setCost(null)}>
+            全部
+          </button>
+          {COST_FILTERS.map((value) => (
+            <button key={value} type="button" aria-pressed={cost === value} onClick={() => setCost(value)}>
+              {value} 費
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="cost-row" role="group" aria-label={classify === "class" ? "職業" : "樂團"}>
+          <button type="button" aria-pressed={traitId === null} onClick={() => setTraitId(null)}>
+            全部
+          </button>
+          {traitOptions.map((trait) => (
+            <button
+              key={trait.id}
+              type="button"
+              aria-pressed={traitId === trait.id}
+              onClick={() => setTraitId(trait.id)}
+            >
+              {trait.name}
+            </button>
+          ))}
+        </div>
+      )}
       {blockedReason ? <p className="library-note">{blockedReason}</p> : null}
       {visible.length === 0 ? <p className="empty-copy">搵唔到符合嘅英雄。</p> : null}
       <div className="library-grid">
