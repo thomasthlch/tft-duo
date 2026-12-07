@@ -32,8 +32,18 @@ img { display: block; }
 a { color: var(--teal); }
 
 .app-shell { min-height: 100dvh; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-.topbar, .legal-bar, main, .banner, .toast { width: min(1120px, calc(100% - 24px)); margin-inline: auto; }
+.topbar, .layout-bar, .legal-bar, main, .banner, .toast { width: min(1120px, calc(100% - 24px)); margin-inline: auto; }
+.app-shell.layout-onepage .topbar,
+.app-shell.layout-onepage .layout-bar,
+.app-shell.layout-onepage .legal-bar,
+.app-shell.layout-onepage main,
+.app-shell.layout-onepage .banner,
+.app-shell.layout-onepage .toast { width: min(1480px, calc(100% - 28px)); }
 .topbar { display: flex; justify-content: space-between; gap: 12px; align-items: end; padding-top: 18px; }
+.layout-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.layout-bar-label { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; }
+.layout-bar-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.layout-bar-options button { min-width: 96px; }
 .eyebrow { margin: 0; color: var(--gold); font-size: 13px; letter-spacing: 0.08em; }
 h1 { margin: 0; font-size: 32px; line-height: 1.1; }
 input::placeholder { color: #7d7870; }
@@ -86,6 +96,7 @@ input {
 .companion-grid, .seats, .comp-list, .page { display: grid; gap: 12px; }
 .companion-grid { margin-top: 12px; }
 .library-aside { display: none; }
+.app-shell.layout-onepage .library-aside { display: block; }
 .seat-card { padding: 12px; display: grid; gap: 12px; }
 .seat-card[data-role="me"] { border-color: rgba(226, 179, 64, 0.7); }
 .seat-card[data-role="mate"] { border-color: rgba(60, 191, 180, 0.7); }
@@ -182,6 +193,7 @@ input {
   border-top: 1px solid var(--line);
   z-index: 5;
 }
+.app-shell.layout-onepage .bottom-nav { grid-template-columns: repeat(2, 1fr); }
 .bottom-nav a {
   min-height: 48px;
   display: grid;
@@ -197,20 +209,56 @@ input {
   .topbar { flex-direction: column; align-items: flex-start; }
   .top-note { text-align: left; max-width: none; }
   h1 { font-size: 30px; white-space: nowrap; }
+  .layout-bar-options { flex: 1; }
+  .layout-bar-options button { flex: 1; }
 }
 @media (min-width: 800px) {
   .seats { grid-template-columns: 1fr 1fr; }
   .companion-grid.one .seats { grid-template-columns: minmax(0, 720px); }
 }
+/* 1100px 同 layoutMode.ts 嘅 WIDE_LAYOUT_MIN_PX 對齊。分頁模式唔並排英雄庫。 */
 @media (min-width: 1100px) {
-  .companion-grid { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; }
-  .companion-grid .seats { grid-template-columns: 1fr 1fr; }
-  .companion-grid.one .seats { grid-template-columns: 1fr; }
-  .library-aside {
+  .app-shell.layout-onepage {
+    height: 100dvh;
+    max-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .app-shell.layout-onepage main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell.layout-onepage .companion {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .app-shell.layout-onepage .companion-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .app-shell.layout-onepage .companion-grid .seats {
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+    overflow: auto;
+    align-content: start;
+    padding-bottom: 4px;
+  }
+  .app-shell.layout-onepage .companion-grid.one .seats { grid-template-columns: 1fr; }
+  .app-shell.layout-onepage .library-aside {
     display: block;
-    position: sticky;
-    top: 12px;
-    max-height: calc(100dvh - 112px);
+    position: relative;
+    top: auto;
+    min-height: 0;
+    max-height: none;
     overflow: auto;
   }
   .top-note { max-width: 360px; }

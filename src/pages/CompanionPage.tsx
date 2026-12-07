@@ -1,6 +1,7 @@
 import { ChampionLibrary } from "../components/ChampionLibrary";
 import { SeatColumn } from "../components/SeatColumn";
 import { useCompanion } from "../state/CompanionContext";
+import { useLayoutMode } from "../state/LayoutModeContext";
 
 const STATUS_LABEL = {
   solo: "單人",
@@ -11,6 +12,7 @@ const STATUS_LABEL = {
 
 export function CompanionPage() {
   const app = useCompanion();
+  const { mode } = useLayoutMode();
   const link = app.roomCode ? `${window.location.origin}/r/${app.roomCode}` : "";
 
   return (
@@ -83,17 +85,19 @@ export function CompanionPage() {
             />
           ))}
         </div>
-        <aside className="library-aside">
-          <ChampionLibrary
-            mode={app.libraryMode}
-            onMode={app.setLibraryMode}
-            addTarget={app.addTarget}
-            onAddTarget={app.setAddTarget}
-            showTarget={app.editForTeammate}
-            blockedReason={app.blockedReason}
-            onAdd={(champion) => void app.addChampion(champion)}
-          />
-        </aside>
+        {mode === "onepage" ? (
+          <aside className="library-aside">
+            <ChampionLibrary
+              mode={app.libraryMode}
+              onMode={app.setLibraryMode}
+              addTarget={app.addTarget}
+              onAddTarget={app.setAddTarget}
+              showTarget={app.editForTeammate}
+              blockedReason={app.blockedReason}
+              onAdd={(champion) => void app.addChampion(champion)}
+            />
+          </aside>
+        ) : null}
       </div>
     </div>
   );
