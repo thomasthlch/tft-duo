@@ -365,8 +365,15 @@ body.is-board-drag, body.is-board-drag * { cursor: grabbing; touch-action: none;
 .room-bar.compact button,
 .room-bar.compact input,
 .room-bar.compact .toggle { min-height: 36px; }
-.room-code-field { flex: 1 1 140px; min-width: 120px; }
-.room-code-field input { width: 100%; }
+.room-code-field { flex: 0 0 auto; min-width: 0; }
+.room-code-field input {
+  width: 8.5ch;
+  max-width: 8.5ch;
+  padding-inline: 6px;
+  text-align: center;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
 .room-bar.compact .room-code { font-size: 18px; letter-spacing: 0.08em; }
 .room-details { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sr-only {

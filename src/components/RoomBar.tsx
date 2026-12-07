@@ -21,7 +21,7 @@ export function RoomBar() {
           value={app.codeDraft}
           inputMode="numeric"
           autoComplete="off"
-          placeholder="6 位密碼"
+          placeholder="482913"
           aria-label="6 位數字密碼"
           onChange={(event) => app.setCodeDraft(event.target.value)}
           onKeyDown={(event) => {
