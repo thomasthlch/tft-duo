@@ -357,14 +357,36 @@ body.is-board-drag, body.is-board-drag * { cursor: grabbing; touch-action: none;
   padding: 6px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
+}
+.room-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 3px;
+  margin-left: auto;
+  max-width: 100%;
+  font-size: 14px;
 }
 .app-shell.layout-onepage .room-bar.compact,
 .app-shell.layout-onepage .fold { width: min(1680px, calc(100% - 28px)); }
 .room-bar.compact button,
 .room-bar.compact input,
 .room-bar.compact .toggle { min-height: 36px; }
+.room-controls button { padding-inline: 7px; flex: 0 0 auto; white-space: nowrap; }
+.room-controls .status {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.room-controls .toggle { gap: 4px; flex: 0 0 auto; white-space: nowrap; }
+.room-controls .toggle input { width: 18px; height: 18px; min-height: 18px; }
 .room-code-field { flex: 0 0 auto; min-width: 0; }
 .room-code-field input {
   width: 8.5ch;
@@ -374,7 +396,13 @@ body.is-board-drag, body.is-board-drag * { cursor: grabbing; touch-action: none;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
 }
-.room-bar.compact .room-code { font-size: 18px; letter-spacing: 0.08em; }
+.room-bar.compact .room-code {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
 .room-details { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .sr-only {
   position: absolute;

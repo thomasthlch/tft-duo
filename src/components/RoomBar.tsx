@@ -15,39 +15,41 @@ export function RoomBar() {
 
   return (
     <section className="room-bar compact" aria-label="房間">
-      <label className="room-code-field">
-        <span className="sr-only">6 位數字密碼</span>
-        <input
-          value={app.codeDraft}
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder="482913"
-          aria-label="6 位數字密碼"
-          onChange={(event) => app.setCodeDraft(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") app.enterDraft();
-          }}
-        />
-      </label>
-      <button type="button" className="primary" onClick={app.enterDraft}>
-        入房
-      </button>
-      <button type="button" onClick={() => void app.randomRoom()}>
-        隨機
-      </button>
-      <p className={`status status-${app.status}`}>{STATUS_LABEL[app.status]}</p>
-      {app.roomCode ? <p className="room-code">{app.roomCode}</p> : null}
-      <label className="toggle">
-        <input
-          type="checkbox"
-          checked={app.editForTeammate}
-          onChange={(event) => app.setEditForTeammate(event.target.checked)}
-        />
-        <span>代隊友改</span>
-      </label>
-      <button type="button" className="ghost" aria-expanded={details} onClick={() => setDetails((value) => !value)}>
-        {details ? "收起" : "房間"}
-      </button>
+      <div className="room-controls">
+        <label className="room-code-field">
+          <span className="sr-only">6 位數字密碼</span>
+          <input
+            value={app.codeDraft}
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder="482913"
+            aria-label="6 位數字密碼"
+            onChange={(event) => app.setCodeDraft(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") app.enterDraft();
+            }}
+          />
+        </label>
+        <button type="button" className="primary" onClick={app.enterDraft}>
+          入房
+        </button>
+        <button type="button" onClick={() => void app.randomRoom()}>
+          隨機
+        </button>
+        <p className={`status status-${app.status}`}>{STATUS_LABEL[app.status]}</p>
+        {app.roomCode ? <p className="room-code">{app.roomCode}</p> : null}
+        <label className="toggle">
+          <input
+            type="checkbox"
+            checked={app.editForTeammate}
+            onChange={(event) => app.setEditForTeammate(event.target.checked)}
+          />
+          <span>代隊友改</span>
+        </label>
+        <button type="button" className="ghost" aria-expanded={details} onClick={() => setDetails((value) => !value)}>
+          {details ? "收起" : "房間"}
+        </button>
+      </div>
       {details ? (
         <div className="room-details">
           {app.roomCode ? (
